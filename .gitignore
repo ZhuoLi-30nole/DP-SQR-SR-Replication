@@ -1,0 +1,23 @@
+# Python and local environment
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.DS_Store
+.env
+.env.*
+.runtime/
+# Generated results
+/runs/
+/outputs/
+/figures/
+/calibration/runs/
+/simulation_redesign/results/smoke/
+/simulation_redesign/results/pilot/
+/simulation_redesign/results/formal/
+/simulation_redesign/results/check_*/
+/simulation_redesign/results/DPSQR_Experiment2_n30000_p36000_Pilot/runs/
+*.tmp
+.run.lock
+run.lock
