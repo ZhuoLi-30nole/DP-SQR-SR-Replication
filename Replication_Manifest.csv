@@ -1,0 +1,18 @@
+manuscript_item,experiment,config,entry_point,archived_input,output_script
+1,Main high-dimensional models,simulation_redesign/pilot_config_v12.json,simulation_redesign/run_simulations.py --experiment main,review_data/raw/main/raw.csv,scripts/plot_figures.py; make_tables.py
+2A,Quantile-specific screening,simulation_redesign/results/DPSQR_Experiment2_n30000_p36000_Pilot/configs/pilot.json,run_screening.py,review_data/experiment2/raw_results/screening_replicates.csv,scripts/plot_figures.py; make_tables.py
+2B,Nonmonotone screening,simulation_redesign/results/DPSQR_Experiment2_n30000_p36000_Pilot/configs/pilot.json,run_screening.py,review_data/experiment2/raw_results/screening_replicates.csv,scripts/plot_figures.py; make_tables.py
+3A,Common initialization,simulation_redesign/pilot_config_v12.json,simulation_redesign/run_simulations.py --experiment support_a,review_data/raw/support_a/,scripts/plot_figures.py; make_tables.py
+3B,Support reselection,simulation_redesign/pilot_config_v12.json,simulation_redesign/run_simulations.py --experiment support_b,review_data/raw/support_b/,scripts/plot_figures.py; make_tables.py
+4,Continuous calibration,calibration/configs/protocol.json; calibration/configs/formal_candidate.json,calibration/run_experiments.py calibration,review_data/calibration/,scripts/plot_calibration.py; make_tables.py
+Supplement,tails,simulation_redesign/pilot_config_v12.json,simulation_redesign/run_simulations.py --experiment tails,review_data/raw/tails/,make_tables.py
+Supplement,unbounded,simulation_redesign/pilot_config_v12.json,simulation_redesign/run_simulations.py --experiment unbounded,review_data/raw/unbounded/,make_tables.py
+Supplement,weak,simulation_redesign/pilot_config_v12.json,simulation_redesign/run_simulations.py --experiment weak,review_data/raw/weak/,make_tables.py
+Supplement,cancellation,simulation_redesign/pilot_config_v12.json,simulation_redesign/run_simulations.py --experiment cancellation,review_data/raw/cancellation/,make_tables.py
+Supplement,suppressor,simulation_redesign/pilot_config_v12.json,simulation_redesign/run_simulations.py --experiment suppressor,review_data/raw/suppressor/,make_tables.py
+Supplement historical,Linear screening,simulation_redesign/pilot_config_v12.json,simulation_redesign/run_simulations.py --experiment screening,review_data/historical_screening/,Archived numerical results
+Supplement historical,Contaminated Gaussian and nonmonotone pilot,simulation_redesign/results/DPSQR_Experiment2_Redesign_Pilot/configs/pilot.json,simulation_redesign/results/DPSQR_Experiment2_Redesign_Pilot/run_pilot.py,simulation_redesign/results/DPSQR_Experiment2_Redesign_Pilot/raw_results/,Archived numerical results
+Supplement historical,IQR heavy-tail pilot,simulation_redesign/results/DPSQR_Experiment2_HeavyTail_IQR_Pilot/configs/pilot.json,simulation_redesign/results/DPSQR_Experiment2_HeavyTail_IQR_Pilot/run_iqr.py,simulation_redesign/results/DPSQR_Experiment2_HeavyTail_IQR_Pilot/raw_results/,Archived numerical results
+Supplement historical,Smaller-scale quantile-specific pilot,simulation_redesign/results/DPSQR_Experiment2_QuantileSpecific_Pilot/configs/pilot.json,simulation_redesign/results/DPSQR_Experiment2_QuantileSpecific_Pilot/run_pilot.py,simulation_redesign/results/DPSQR_Experiment2_QuantileSpecific_Pilot/raw_results/,Archived numerical results
+6,Housing public benchmark,configs/real_housing.json,run.py run --config real_housing,paper_results/plot_sources/real_housing_quantile_grid_source.csv.gz,make_figures.py; make_tables.py
+6,Crime public benchmark,configs/real_crime.json,run.py run --config real_crime,paper_results/plot_sources/real_crime_quantile_grid_source.csv.gz,make_figures.py; make_tables.py

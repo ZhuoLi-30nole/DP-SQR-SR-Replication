@@ -1,0 +1,99 @@
+{
+  "version": "dpsqr-continuous-revision-v1",
+  "seed": 202612110401,
+  "repeats": 300,
+  "test_n": 5000,
+  "main": {
+    "n": [
+      5000,
+      10000
+    ],
+    "p": 12000,
+    "rho": [
+      0.0,
+      0.3
+    ],
+    "s": 12,
+    "tau": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "epsilon": [
+      0.5,
+      1.0
+    ],
+    "methods": [
+      "sqr_sr",
+      "sqr_iht",
+      "sqr_sr_np",
+      "sqr_iht_np",
+      "huber_iht"
+    ]
+  },
+  "heavy_tail": {
+    "n": 10000,
+    "p": 12000,
+    "rho": 0.3,
+    "s": 12,
+    "tau": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "epsilon": [
+      0.5,
+      1.0
+    ],
+    "noise": [
+      "t3",
+      "cauchy"
+    ]
+  },
+  "working_size": {
+    "n": 10000,
+    "p": 12000,
+    "rho": 0.3,
+    "s": [
+      6,
+      9,
+      12
+    ],
+    "tau": 0.75,
+    "epsilon": 1.0,
+    "competitors": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "latent_correlation": 0.7
+  },
+  "calibration": {
+    "n": 100000,
+    "p": 120000,
+    "s": [
+      3,
+      5
+    ],
+    "tau": 0.5,
+    "epsilon": 1.0,
+    "beta": [
+      0.5,
+      0.5,
+      0.4
+    ],
+    "local_radius": 0.5,
+    "event_alpha": 0.008,
+    "error_bounds": {
+      "3": 0.24496235430240412,
+      "5": 0.31506725601606866
+    },
+    "entry_bounds": {
+      "3": 20,
+      "5": 24
+    },
+    "delta_exponent": 1.1,
+    "certificate_version": "v1.2"
+  }
+}
