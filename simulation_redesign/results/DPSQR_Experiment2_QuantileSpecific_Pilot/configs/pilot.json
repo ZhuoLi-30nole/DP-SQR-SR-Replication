@@ -1,0 +1,8 @@
+{
+  "root_seed": 202612120377,
+  "n": 10000, "p": 12000, "s": 12, "forced_intercept": true,
+  "a": [0.4, 0.8], "tau": [0.25, 0.5, 0.75], "epsilon": [0.5, 1],
+  "repeats": 10, "population_n": 1000000, "population_blocks": 4,
+  "delta_exponent": 1.1, "screen_epsilon_fraction": 0.75, "screen_delta_divisor": 3,
+  "location_slopes": [1, 1, 1], "base_scale": 2, "error_sd": 1
+}

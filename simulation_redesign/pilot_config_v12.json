@@ -1,0 +1,67 @@
+{
+  "version": "DPSQR-v1.2-pilot",
+  "stage3_selected": true,
+  "seed": 20261210,
+  "sr_allocation": "D",
+  "oracle_full_init_fraction": 0.16666666666666666,
+  "iht_profile": "short",
+  "iht_profiles": {
+    "base": {
+      "screen": 0.3333333333333333,
+      "init": 0.08333333333333333,
+      "eta": 0.4,
+      "gamma": 1.0,
+      "steps_factor": 3
+    },
+    "short": {
+      "screen": 0.3333333333333333,
+      "init": 0.08333333333333333,
+      "eta": 0.25,
+      "gamma": 1.0,
+      "steps_factor": 2
+    },
+    "screen": {
+      "screen": 0.5,
+      "init": 0.08333333333333333,
+      "eta": 0.4,
+      "gamma": 1.0,
+      "steps_factor": 3
+    },
+    "clip": {
+      "screen": 0.3333333333333333,
+      "init": 0.08333333333333333,
+      "eta": 0.4,
+      "gamma": 1.5,
+      "steps_factor": 3
+    }
+  },
+  "screening_refit": {
+    "rho": 0.3,
+    "tau": 0.5,
+    "epsilon": [
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "full_oracle": {
+    "n": 10000,
+    "rho": 0.3
+  },
+  "unbounded_methods": [
+    "sr",
+    "iht",
+    "sr_np",
+    "iht_np"
+  ],
+  "dimension_methods": [
+    "sr"
+  ],
+  "weak_methods": [
+    "sr",
+    "iht",
+    "sr_np",
+    "iht_np"
+  ],
+  "delta_exponent": 1.1
+}

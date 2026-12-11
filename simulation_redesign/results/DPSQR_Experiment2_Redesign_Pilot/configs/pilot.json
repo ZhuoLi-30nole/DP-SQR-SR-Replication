@@ -1,0 +1,21 @@
+{
+  "n": 10000,
+  "p": 12000,
+  "s": 12,
+  "intercept": true,
+  "repeats": 10,
+  "population_n": 1000000,
+  "population_blocks": 4,
+  "seed": 202612110223,
+  "designs": {"2A": [0, 0.05, 0.1], "2B": [0, 0.5, 1]},
+  "tau": [0.25, 0.5, 0.75],
+  "epsilon": [0.5, 1],
+  "delta_exponent": 1.1,
+  "screen_epsilon_fraction": 0.75,
+  "screen_delta_divisor": 3,
+  "slopes": [1, 1, 1, 1, 0.8],
+  "normal_error_sd": 1,
+  "contamination_sd": 5,
+  "quadratic_a": 1,
+  "v_sd": 0.5
+}

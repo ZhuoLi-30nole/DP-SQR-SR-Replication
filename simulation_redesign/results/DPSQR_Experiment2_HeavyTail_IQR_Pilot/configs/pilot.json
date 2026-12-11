@@ -1,0 +1,10 @@
+{
+  "seed": 202612120241,
+  "n": 10000, "p": 12000, "s": 12, "intercept": true,
+  "tau": [0.25, 0.5, 0.75], "epsilon": [0.5, 1],
+  "repeats": 10, "population_n": 1000000, "population_blocks": 4,
+  "df": {"Gaussian": null, "t3": 3, "Cauchy": 1},
+  "delta_exponent": 1.1, "screen_epsilon_fraction": 0.75, "screen_delta_divisor": 3,
+  "slopes": [1, 1, 1, 1, 0.8], "normal_error_sd": 1,
+  "inactive_diagnostic_columns": 64
+}
