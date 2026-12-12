@@ -6,9 +6,8 @@ established by the fixed-public-start estimation theorems.
 Low-level core routines are not complete end-to-end mechanisms on their own.
 """
 import numpy as np
-from .core import FitResult, data_xy
-from .initialization import (initialize_sqr, initialize_huber, initialize_ridge_ls,
-                             chang_screen)
+from .core import data_xy
+from .initialization import chang_screen, initialize_huber, initialize_sqr
 from .methods import sqr_gd, sqr_iht
 from .selection import supremum_rank_utilities, peeling, validate_forced_indices
 from .privacy import rho_from_eps_delta
@@ -34,10 +33,8 @@ def _initializer(X, y, family, eps, delta, tau, radius, mode, rng, private,
     if family.startswith('sqr'):
         init = initialize_sqr(slopes, y, q=tau,
                               kernel='logistic' if family == 'sqr_logistic' else 'gaussian', **kw)
-    elif family == 'huber':
-        init = initialize_huber(slopes, y, **kw)
     else:
-        init = initialize_ridge_ls(slopes, y, **kw)
+        init = initialize_huber(slopes, y, **kw)
     beta = np.empty(X.shape[1]); beta[order] = init.beta
     return beta, init
 
@@ -57,57 +54,8 @@ def fit_pipeline(name, X, y, params, *, epsilon, delta, tau, seed):
             raise ValueError('intercept_index must be a nonnegative integer column index')
         if not np.all(X[:, intercept] == 1):
             raise ValueError('Declared intercept column must contain ones')
-    if base in ('frappe', 'frappe_matched'):
-        if tau != .5:
-            raise ValueError('FRAPPE is a median-only comparison (tau=.5)')
-        protocol = options.pop('protocol', 'original')
-        if base == 'frappe' and protocol == 'liu200':
-            from .baselines.frappe import fit_frappe_liu200
-            fit = fit_frappe_liu200(
-                X, y, epsilon=epsilon, delta=delta,
-                intercept_index=intercept, private=private, seed=seed, **options)
-            fit.metadata.update(
-                protocol='FRAPPE-Liu200-SWP-v1',
-                protocol_version='FRAPPE-Liu200-SWP-v1',
-                method_variant='FRAPPE Liu200 subsample initializer with amplified initialization budget',
-                comparison_role='research_approximation_revised_frappe',
-                formal_dp_ready=False,
-                finite_precision_dp_proved=False)
-            fit.metadata.update(step_metadata)
-            return fit
-        if protocol != 'original':
-            raise ValueError(f'Unknown FRAPPE protocol: {protocol}')
-        from .baselines.frappe import fit_frappe_v1, frappe_budget_ledger
-        fixed_scheme = 'matched_init' if base == 'frappe_matched' else 'original'
-        configured_scheme = options.pop('budget_scheme', fixed_scheme)
-        if configured_scheme != fixed_scheme:
-            raise ValueError(f'{base} fixes budget_scheme={fixed_scheme}')
-        fit = fit_frappe_v1(X, y, epsilon=epsilon, delta=delta,
-                            intercept_index=intercept, private=private, seed=rng,
-                            budget_scheme=fixed_scheme, **options)
-        ledger = frappe_budget_ledger(epsilon, delta, fixed_scheme)
-        fit.privacy.update(stages=ledger['stages'] if private else [],
-            actual_epsilon=epsilon if private else 0.,
-            actual_delta=delta if private else 0., unused_delta=0. if private else None)
-        fit.metadata.update(protocol='README-v1.1',
-            method_variant=('FRAPPE matched-init post-hoc ablation'
-                            if base == 'frappe_matched' else
-                            'FRAPPE + full-sample Su-Wang initializer + projection'),
-            comparison_role=('post_hoc_budget_sensitivity_and_algorithm_contribution'
-                             if base == 'frappe_matched' else
-                             'original_end_to_end_comparison'),
-            parameter_sources='public configuration and postprocessing of budgeted DP scale',
-            p_over_n=X.shape[1]/len(y),
-            dimension_scope='p<n' if X.shape[1]<len(y) else 'p>=n empirical extension')
-        fit.metadata.update(step_metadata)
-        return fit
-    known = {'sqr_gd', 'sqr_sr', 'sqr_iht', 'huber_gd', 'huber_iht', 'cai_iht',
+    known = {'sqr_gd', 'sqr_sr', 'sqr_iht', 'huber_gd', 'huber_iht',
              'tran_dpsgd', 'tran_opm'}
-    if base == 'cai_iht' and 'coordinate_clip' in options:
-        cap = options.pop('coordinate_clip')
-        if not np.isfinite(cap) or cap <= 0:
-            raise ValueError('coordinate_clip must be positive and public')
-        X = np.clip(X, -cap, cap)
     if base not in known:
         raise ValueError(f'Unknown method: {name}')
     if 'beta0' in options or 'legacy_zero_init' in options:
@@ -117,7 +65,7 @@ def fit_pipeline(name, X, y, params, *, epsilon, delta, tau, seed):
     eps_s, del_s = budget['eps_s'], budget['del_s']
     eps_i, del_i = budget['eps_i'], budget['del_i']
     eps_m, del_m = budget['eps_m'], budget['del_m']
-    sparse_key = {'sqr_sr':'size', 'sqr_iht':'size', 'huber_iht':'s', 'cai_iht':'sparsity'}.get(base)
+    sparse_key = {'sqr_sr':'size', 'sqr_iht':'size', 'huber_iht':'s'}.get(base)
     if sparse_key:
         options.setdefault(sparse_key, min(p, 10))
     working_sparsity = options.get(sparse_key) if sparse_key else None
@@ -147,15 +95,14 @@ def fit_pipeline(name, X, y, params, *, epsilon, delta, tau, seed):
                            sensitivity=1./n, laplace_scale=scale, rounds=k))
         rng = init_rng
     elif high:
-        key = {'sqr_iht': 'size', 'huber_iht': 's', 'cai_iht': 'sparsity'}[base]
+        key = {'sqr_iht': 'size', 'huber_iht': 's'}[base]
         support, _ = chang_screen(X, y, options[key], eps_s,
                                   intercept_index=intercept, rng=rng, private=private)
         stages.append(dict(stage='Chang_conservative_screen', epsilon=eps_s, delta=del_s))
-    family = ('huber' if base.startswith('huber') else 'ls' if base == 'cai_iht'
-              else 'sqr_logistic' if base.startswith('tran') else 'sqr')
+    family = ('huber' if base.startswith('huber') else 'sqr_logistic' if base.startswith('tran') else 'sqr')
     local_intercept = (int(np.flatnonzero(support == intercept)[0])
                        if intercept is not None else None)
-    zero_initialization = base in ('cai_iht', 'tran_dpsgd', 'tran_opm')
+    zero_initialization = base in ('tran_dpsgd', 'tran_opm')
     if zero_initialization:
         from types import SimpleNamespace
         local_beta = np.zeros(len(support))
@@ -193,14 +140,6 @@ def fit_pipeline(name, X, y, params, *, epsilon, delta, tau, seed):
                      delta=del_m, private=private, rng=rng, **options)
         restored = np.empty(p); restored[huber_order] = fit.coef
         fit.coef = restored; fit.support = np.flatnonzero(restored)
-    elif base == 'cai_iht':
-        from .baselines.cai_iht import fit_cai_iht
-        options.setdefault('response_clip', np.sqrt(2*np.log(n)))
-        options.setdefault('beta_radius', radius)
-        if not zero_initialization and options['beta_radius'] != radius:
-            raise ValueError('Cai initial/main radii must match')
-        fit = fit_cai_iht(X, y, beta0=b0, epsilon=eps_m, delta=del_m,
-                          private=private, seed=rng, **options)
     else:
         from .baselines.tran import tran_dpsgd, tran_opm
         if not private:

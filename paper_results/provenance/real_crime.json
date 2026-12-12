@@ -42,14 +42,13 @@
     "protocol": "20261101-fixed-rules-v1",
     "plan": {
       "scenario_jobs": 4500,
-      "complete_fits": 45000,
+      "complete_fits": 40500,
       "method_fit_counts": {
         "sqr_sr": 13500,
         "sqr_sr_np": 4500,
         "sqr_iht": 13500,
         "sqr_iht_np": 4500,
-        "huber_iht": 4500,
-        "cai_iht": 4500
+        "huber_iht": 4500
       },
       "repeats": 300,
       "diagnostic_only": false,
@@ -62,7 +61,8 @@
     "benchmark_preprocessing": "training-only; public-data research, not raw-record DP preprocessing",
     "complete": true,
     "full_grid": true,
-    "n_rows": 45000,
+    "n_rows": 40500,
     "n_failed": 0
-  }
+  },
+  "archive_note": "Counts describe the retained fits in this replication package. The run specification identifies the original run."
 }

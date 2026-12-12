@@ -34,7 +34,8 @@ python -m pip install -r requirements.txt
 | `data/` | Public benchmark inputs and fixed variable schema |
 | `review_data/` | Archived synthetic pilot measurements, screening records and certificate constants |
 | `paper_results/` | Archived public-data fit measurements |
-| `scripts/plot_figures.py` | Revised manuscript simulation figures |
+| `scripts/plot_figures.py` | Manuscript simulation figures |
+| `scripts/plot_revision_1212.py` | Nonmonotone screening figure, Communities and Crime figure, and complete real-data tables |
 | `scripts/plot_calibration.py`, `make_figures.py`, `make_tables.py` | Calibration trajectory, public-data plots and numerical summary CSVs |
 | `Replication_Manifest.csv` | Manuscript-to-code correspondence |
 | `THIRD_PARTY_NOTICES.md`, `licenses/` | Attribution and upstream license notices |
@@ -58,11 +59,12 @@ The first command is a reduced-size integration test, not a manuscript result. T
 ```bash
 python scripts/plot_figures.py
 python scripts/plot_calibration.py
+python scripts/plot_revision_1212.py --real-data paper_results/plot_sources --output-root outputs
 python make_tables.py
 python make_figures.py
 ```
 
-The simulation and calibration figures are written under `figures/`; public benchmark figures are written under `outputs/figures/`; numerical summaries are written under `outputs/tables/`. The current manuscript uses formatted LaTeX tables; the numerical summary CSVs are intended to supply their values, rather than to reproduce the complete typeset manuscript. The public-data figure script produces optional benchmark plots. The calibration plot is regenerated from the archived trajectories.
+The simulation and calibration figures are written under `figures/`; public benchmark figures are written under `outputs/figures/`; numerical summaries are written under `outputs/tables/`. The revision script regenerates the manuscript screening and crime figures, the full benchmark LaTeX tables, and the benchmark summary and paired-difference CSVs under `outputs/`. The other numerical CSVs supply the values for the remaining manuscript tables. `make_figures.py` generates the optional benchmark boxplots. The calibration plot is regenerated from the archived trajectories.
 
 ## Simulation studies
 
@@ -139,7 +141,7 @@ python run.py run --config real_housing --workers 1 --output runs/real_housing
 python run.py run --config real_crime --workers 1 --output runs/real_crime
 ```
 
-The archived real-data rows permit paired check-loss comparisons without rerunning the 300 splits. Smaller diagnostic configurations (`smoke_real_housing`, `smoke_real_crime`) are also included. Do not interpret these as the full benchmark results.
+Housing uses Adapted DP-SGD and Adapted OPM at all three quantiles and DP-Huber-GD at the median. Communities and Crime uses DP-SQR-IHT at all three quantiles and DP-Huber-IHT at the median. Both benchmarks also include nonprivate reference fits. The archived rows retain the common split identifiers for paired check-loss comparisons. Smaller diagnostic configurations (`smoke_real_housing`, `smoke_real_crime`) are also included. Do not interpret these as the full benchmark results.
 
 ## Planned independent 300-replication study
 

@@ -7,7 +7,7 @@ METHOD_LABELS = {
     "sqr_iht": "DP-SQR-IHT", "sqr_iht_np": "nonDP-SQR-IHT",
     "tran_dpsgd": "Adapted DP-SGD", "tran_opm": "Adapted OPM",
     "huber_gd": "DP-Huber-GD", "huber_iht": "DP-Huber-IHT",
-    "cai_iht": "Cai-IHT", "frappe": "FRAPPE", "lad": "LAD", "ols": "OLS",
+    "lad": "LAD", "ols": "OLS",
 }
 BASELINE_LABELS = {"tran_dpsgd": "Adapted DP-SGD", "tran_opm": "Adapted OPM"}
 

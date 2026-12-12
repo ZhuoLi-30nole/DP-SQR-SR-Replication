@@ -30,8 +30,6 @@ PALETTE = {
     "tran_opm": "#78448e",
     "huber_gd": "#007e65",
     "huber_iht": "#007e65",
-    "cai_iht": "#765290",
-    "frappe": "#9a7400",
 }
 HATCHES = {"sqr_gd_np": "//", "sqr_sr_np": "//", "sqr_iht_np": "xx"}
 

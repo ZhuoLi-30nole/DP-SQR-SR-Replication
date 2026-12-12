@@ -169,8 +169,7 @@ def lad_fit(X,y):
 def budget_check(fit,epsilon,delta):
     ledger=fit.privacy
     if ledger.get('type')=='nonprivate': return
-    # FRAPPE amplified/global stages, not the unamplified internal budget.
-    stages=ledger.get('amplified_stages') or ledger.get('stages',[])
+    stages=ledger.get('stages',[])
     if stages:
         e=sum(float(s['epsilon']) for s in stages)
         d=sum(float(s.get('delta',0)) for s in stages)

@@ -10,11 +10,9 @@ FRACTIONS = {
     "huber_iht": (1/3, 0, 1/3, 1/2, 1/3, 1/2),
     "tran_dpsgd": (0, 0, 0, 0, 1, 1),
     "tran_opm": (0, 0, 0, 0, 1, 0),
-    "cai_iht": (0, 0, 0, 0, 1, 1),
-    "frappe": (0, 0, 1/3, 1/3, 2/3, 2/3),
 }
-LOW = ["sqr_gd", "sqr_gd_np", "tran_dpsgd", "tran_opm", "huber_gd", "frappe"]
-HIGH = ["sqr_sr", "sqr_sr_np", "sqr_iht", "sqr_iht_np", "huber_iht", "cai_iht"]
+LOW = ["sqr_gd", "sqr_gd_np", "tran_dpsgd", "tran_opm", "huber_gd"]
+HIGH = ["sqr_sr", "sqr_sr_np", "sqr_iht", "sqr_iht_np", "huber_iht"]
 
 
 def total_delta(n):
@@ -39,15 +37,7 @@ def allocation(method, epsilon, delta, n):
 
 def methods_for(regime, tau, noise=None):
     names = LOW if regime in ("low", "housing") else HIGH
-    out=[]
-    for name in names:
-        if tau != .5 and (name.startswith("huber") or name in ("cai_iht", "frappe")):
-            continue
-        # Huber is deliberately retained for the median Cauchy stress test.
-        if name == "cai_iht" and noise == "cauchy":
-            continue
-        out.append(name)
-    return out
+    return [name for name in names if tau == .5 or not name.startswith("huber")]
 
 
 def parameters(method, *, n, p, regime, s=None, intercept=False):
@@ -73,17 +63,11 @@ def parameters(method, *, n, p, regime, s=None, intercept=False):
         opts=dict(T=T,lr=.2 if low else .01,
                   B=.5*math.sqrt(p+math.log(n)) if low else max(1.,.5*math.sqrt(math.log(p*n))))
         if not low: opts["s"]=s
-    elif base=="cai_iht":
-        opts=dict(sparsity=s,steps=T,step_size=2/15,x_bound=5.,coordinate_clip=5.,
-                  response_clip=4*math.sqrt(math.log(n)),beta_radius=4.)
     elif base=="tran_dpsgd":
         opts=dict(h=.5,Cx=math.sqrt(p),kernel="logistic",preprocessing="l2",
                   step_schedule="paper_constant",parameter_radius=10.)
     elif base=="tran_opm":
         opts=dict(h=h,Cx=math.sqrt(p),kernel="logistic",preprocessing="l2",
                   mode="fixed",calibration="replace_one")
-    elif base=="frappe":
-        opts=dict(protocol="liu200",x_bound=math.sqrt(p),beta_radius=3.,
-                  outer_steps=10,inner_steps=T,step_size=.9/p)
     else: raise ValueError(method)
     return {**common, **opts}

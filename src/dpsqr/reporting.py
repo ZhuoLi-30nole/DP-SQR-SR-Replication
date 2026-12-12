@@ -21,7 +21,7 @@ from .display_names import METHOD_LABELS as LABELS, publication_frame, relabel_t
 
 COLORS={'sqr_gd':'#377eb8','sqr_gd_np':'#777777','sqr_sr':'#377eb8','sqr_sr_np':'#777777',
         'sqr_iht':'#e69f00','sqr_iht_np':'#bdbdbd','tran_dpsgd':'#cc79a7','tran_opm':'#009e73',
-        'huber_gd':'#8e6bb0','huber_iht':'#8e6bb0','cai_iht':'#56b4e9','frappe':'#a6761d'}
+        'huber_gd':'#8e6bb0','huber_iht':'#8e6bb0'}
 NOISES=['gaussian','t3','cauchy']
 NOISE_LABELS={'gaussian':'Gaussian','t3':r'Student $t_3$','t2.25':r'Student $t_{2.25}$','cauchy':'Cauchy'}
 
@@ -119,7 +119,7 @@ def real_grid(f,out,ds,diagnostic):
     for r,tau in enumerate([.25,.5,.75]):
         for c,eps in enumerate([.3,.5,.9]):
             ax=axs[r,c];data=select(good,tau=tau,epsilon=eps)
-            active=[m for m in methods if not (tau!=.5 and (m.startswith('huber') or m in ['frappe','cai_iht']))]
+            active=ordered(data, high=ds=='crime')
             boxes(ax,data,'ql_tau','n_train',groups,active)
             decorate(ax,r*3+c,rf'$\tau={tau:g}$, $\epsilon={eps:g}$')
             if c==0:ax.set_ylabel(r'$\mathrm{QL}_{\tau}$')
